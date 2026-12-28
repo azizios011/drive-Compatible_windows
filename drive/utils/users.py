@@ -96,7 +96,7 @@ def assign_drive_role_and_create_settings(user, method: str) -> None:
     user_doc.append("roles", {"role": role_name})
     user_doc.save(ignore_permissions=True)
 
-    frappe.get_doc({"doctype": "Drive Settings", "user": user.email}).insert(ignore_permissions=True)
+    frappe.get_doc({"doctype": "Drive Settings", "user": user_name}).insert(ignore_permissions=True)
 
     # Created as the new user so the team is owned by and shared with them.
     original_user = frappe.session.user
